@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { PublicOnlyRoute } from './components/auth/PublicOnlyRoute'
 import { AppLayout } from './components/layout/AppLayout'
+import { ScrollToTop } from './components/layout/ScrollToTop'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ChannelPage } from './pages/ChannelPage'
 import { DashboardPage } from './pages/DashboardPage'
@@ -28,6 +29,7 @@ function ChannelAliasRedirect() {
 export function App() {
   return (
     <ErrorBoundary>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
 

@@ -33,7 +33,7 @@ export function AppLayout() {
           mobileOpen={mobileOpen}
           onCloseMobile={() => setMobileOpen(false)}
         />
-        <main className="min-w-0 flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pb-10">
+        <main className="min-w-0 flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pb-10">
           <div className="mx-auto max-w-7xl">
             <Outlet />
           </div>
@@ -43,26 +43,38 @@ export function AppLayout() {
       {/* Mobile bottom navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed right-0 bottom-0 left-0 z-30 flex h-16 items-center justify-around border-t border-white/10 bg-[#090910]/90 backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#090910]/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
       >
-        {MOBILE_TABS.map((tab) => {
-          const Icon = tab.icon
-          return (
-            <NavLink
-              key={tab.to}
-              to={tab.to}
-              end={tab.to === '/studio'}
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-1 px-3 py-1 text-[11px] font-medium transition ${
-                  isActive ? 'text-violet-400' : 'text-zinc-400 hover:text-white'
-                }`
-              }
-            >
-              <Icon className="h-5 w-5" />
-              <span>{tab.label}</span>
-            </NavLink>
-          )
-        })}
+        <div className="mx-auto grid max-w-lg grid-cols-5 items-center gap-1 px-1.5 py-1.5">
+          {MOBILE_TABS.map((tab) => {
+            const Icon = tab.icon
+            return (
+              <NavLink
+                key={tab.to}
+                to={tab.to}
+                end={tab.to === '/studio'}
+                className={({ isActive }) =>
+                  `group relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] leading-none font-medium tracking-tight transition-all duration-150 ${
+                    isActive
+                      ? 'bg-gradient-to-b from-violet-500/20 to-blue-500/15 text-white ring-1 ring-violet-500/30'
+                      : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-[18px] w-[18px] shrink-0 transition-transform duration-150 ${
+                        isActive ? 'text-violet-300' : 'group-hover:scale-105'
+                      }`}
+                    />
+                    <span className="truncate">{tab.label}</span>
+                  </>
+                )}
+              </NavLink>
+            )
+          })}
+        </div>
       </nav>
     </div>
   )

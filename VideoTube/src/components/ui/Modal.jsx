@@ -2,7 +2,14 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
-export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' }) {
+export function Modal({
+  isOpen,
+  onClose,
+  title,
+  children,
+  maxWidth = 'max-w-lg',
+  zIndexClass = 'z-50',
+}) {
   useEffect(() => {
     if (!isOpen) return
     const handleKey = (e) => {
@@ -15,7 +22,7 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-4`}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

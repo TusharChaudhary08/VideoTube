@@ -53,7 +53,7 @@ export function LoginPage() {
   const handleDemoLogin = async () => {
     setDemoLoading(true)
     try {
-      await login({ username: 'demo', password: 'demo12345' })
+      await login({ username: 'tech_aarav', password: 'TechAarav#2026' })
       toast.success('Signed in with demo account!')
       navigate(redirectTo, { replace: true })
     } catch (error) {

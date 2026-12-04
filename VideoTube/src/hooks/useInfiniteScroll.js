@@ -5,6 +5,7 @@ export function useInfiniteScroll({
   isFetchingNextPage,
   fetchNextPage,
   enabled = true,
+  rootRef = null,
 }) {
   const sentinelRef = useRef(null)
 
@@ -20,12 +21,15 @@ export function useInfiniteScroll({
           fetchNextPage()
         }
       },
-      { rootMargin: '250px' }
+      {
+        root: rootRef?.current || null,
+        rootMargin: '250px',
+      }
     )
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [enabled, hasNextPage, isFetchingNextPage, fetchNextPage])
+  }, [enabled, hasNextPage, isFetchingNextPage, fetchNextPage, rootRef])
 
   return sentinelRef
 }
