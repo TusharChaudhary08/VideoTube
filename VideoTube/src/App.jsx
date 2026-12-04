@@ -1,121 +1,68 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { ProtectedRoute } from './components/auth/ProtectedRoute'
+import { PublicOnlyRoute } from './components/auth/PublicOnlyRoute'
+import { AppLayout } from './components/layout/AppLayout'
+import { ErrorBoundary } from './components/ui/ErrorBoundary'
+import { ChannelPage } from './pages/ChannelPage'
+import { DashboardPage } from './pages/DashboardPage'
+import { EditVideoPage } from './pages/EditVideoPage'
+import { HistoryPage } from './pages/HistoryPage'
+import { HomePage } from './pages/HomePage'
+import { LandingPage } from './pages/LandingPage'
+import { LikedVideosPage } from './pages/LikedVideosPage'
+import { LoginPage } from './pages/LoginPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { PlaylistDetailPage } from './pages/PlaylistDetailPage'
+import { PlaylistsPage } from './pages/PlaylistsPage'
+import { RegisterPage } from './pages/RegisterPage'
+import { SettingsPage } from './pages/SettingsPage'
+import { SubscriptionsPage } from './pages/SubscriptionsPage'
+import { UploadVideoPage } from './pages/UploadVideoPage'
+import { WatchPage } from './pages/WatchPage'
 
-function App() {
-  const [count, setCount] = useState(0)
+function ChannelAliasRedirect() {
+  const { username } = useParams()
+  return <Navigate to={`/c/${username}`} replace />
+}
 
+export function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <ErrorBoundary>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
 
-      <div className="ticks"></div>
+        <Route element={<PublicOnlyRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route path="/feed" element={<HomePage />} />
+            <Route path="/watch/:videoId" element={<WatchPage />} />
+            <Route path="/c/:username" element={<ChannelPage />} />
+            <Route
+              path="/channel/:username"
+              element={<ChannelAliasRedirect />}
+            />
+            <Route path="/subscriptions" element={<SubscriptionsPage />} />
+            <Route path="/liked" element={<LikedVideosPage />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/playlists" element={<PlaylistsPage />} />
+            <Route
+              path="/playlists/:playlistId"
+              element={<PlaylistDetailPage />}
+            />
+            <Route path="/studio" element={<DashboardPage />} />
+            <Route path="/studio/upload" element={<UploadVideoPage />} />
+            <Route path="/studio/edit/:videoId" element={<EditVideoPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+          </Route>
+        </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </ErrorBoundary>
   )
 }
 
